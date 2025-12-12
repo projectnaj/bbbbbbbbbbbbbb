@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المستند النظامي</title>
+    <style>
+        @media print {
+            body { margin: 0; padding: 20px; }
+            .no-print { display: none; }
+        }
+        body {
+            font-family: 'Arial', 'Tahoma', sans-serif;
+            direction: rtl;
+            padding: 20px;
+            line-height: 2;
+        }
+        .document {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            padding: 20mm;
+        }
+        .content {
+            text-align: right;
+            font-size: 14px;
+        }
+        .section {
+            margin: 20px 0;
+        }
+        .signature-box {
+            display: inline-block;
+            width: 200px;
+            border-top: 1px solid #000;
+            margin-top: 50px;
+            text-align: center;
+            padding-top: 5px;
+        }
+        .btn-print {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn-print no-print" onclick="window.print()">🖨️ طباعة</button>
+    
+    <div class="document">
+        <div class="content">
+            <h2 style="text-align: center; margin-bottom: 30px;">المستند النظامي للمخالفات المضبوطة</h2>
+            
+            <div class="section">
+                <h3>رابعاً: المستند النظامي للمخالفات المضبوطة:</h3>
+                <div id="violationsCodes">
+                    <!-- سيتم ملؤها ديناميكياً -->
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>خامساً: هل تم التصوير الفوتوغرافي للمخالفات</h3>
+                <p>
+                    نعم (<span id="photographyYes"></span>) 
+                    لا (<span id="photographyNo"></span>)
+                </p>
+            </div>
+            
+            <div class="section">
+                <h3>سادساً: فيما يتعلق بسجل السلامة ومكافحة الحريق الخاص بالمنشأة:</h3>
+                <p id="safetyRecord"></p>
+            </div>
+            
+            <div class="section">
+                <h3>سابعاً: هل تم مرافقة رجل الضبط أثناء التفتيش</h3>
+                <p>
+                    نعم (<span id="policeYes"></span>) 
+                    لا (<span id="policeNo"></span>)
+                </p>
+                <p>اسم المرافق: <span id="companionName"></span></p>
+                <p>رقم هويته / إقامة: <span id="companionId"></span></p>
+            </div>
+            
+            <div class="section">
+                <h3>ثامناً: هل قام أحد المتواجدين في المنشأة بإعاقة أعمال التفتيش</h3>
+                <p>
+                    نعم (<span id="obstructionYes"></span>) 
+                    لا (<span id="obstructionNo"></span>) 
+                    متجاوب (<span id="obstructionCooperative"></span>)
+                </p>
+            </div>
+            
+            <div class="section">
+                <h3>تاسعاً: أقوال وملاحظات مدير المنشأة أو المسؤول عن السلامة أو من يقوم مقامها أو من يرافق المفتش أثناء التفتيش حول نتائج التفتيش والمخالفات:</h3>
+                <p id="managerStatement"></p>
+                <p>اسم المرافق: <span id="companionName2"></span></p>
+                <div class="signature-box">
+                    <p>التوقيع</p>
+                    <img id="managerSignatureImg" src="" alt="توقيع مدير المنشأة" style="max-width: 150px; max-height: 60px;">
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>عاشراً: عدد مرات الزيارة:</h3>
+                <p>
+                    هذه هي الزيارة الأولى (<span id="visitFirst"></span>) 
+                    الثانية (<span id="visitSecond"></span>) 
+                    الثالثة (<span id="visitThird"></span>) 
+                    أكثر، حيث هي الزيارة (<span id="visitMore"></span>)
+                </p>
+                <p>
+                    والمنشأة متجاوبة في معالجة المخالفات (<span id="cooperationYes"></span>) 
+                    أو غير متجاوبة (<span id="cooperationNo"></span>)
+                </p>
+            </div>
+            
+            <div class="section" style="margin-top: 50px;">
+                <h3>القائم بالكشف:</h3>
+                <p>الاسم: <span id="inspectorName"></span></p>
+                <p>الرتبة: <span id="inspectorRank"></span></p>
+                <div class="signature-box">
+                    <p>التوقيع</p>
+                    <img id="inspectorSignatureImg" src="" alt="توقيع المفتش" style="max-width: 150px; max-height: 60px;">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // تحميل بيانات الرموز من sessionStorage
+        const violationsData = {
+            getChapterName: function(chapter) {
+                const chapters = {
+                    1: 'الباب الأول',
+                    2: 'الباب الثاني',
+                    3: 'الباب الثالث',
+                    4: 'الباب الرابع'
+                };
+                return chapters[chapter] || '';
+            }
+        };
+        // تحميل البيانات
+        const formData = JSON.parse(sessionStorage.getItem('formData') || '{}');
+        
+        // ملء بيانات المفتش
+        document.getElementById('inspectorName').textContent = formData.inspectorName || '';
+        document.getElementById('inspectorRank').textContent = formData.inspectorRank || '';
+        
+        if (formData.inspectorSignature) {
+            document.getElementById('inspectorSignatureImg').src = formData.inspectorSignature;
+        }
+        
+        // ملء رابعاً: الرموز فقط
+        const violations = formData.violations || [];
+        const violationsCodes = document.getElementById('violationsCodes');
+        const violationLabels = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة'];
+        
+        violations.forEach((violation, index) => {
+            if (index < 9) {
+                const p = document.createElement('p');
+                let codeText = '';
+                if (violation.chapter && violation.code) {
+                    const chapterName = violationsData.getChapterName(parseInt(violation.chapter));
+                    codeText = `رمزه ${violation.code} من ${chapterName}`;
+                }
+                p.textContent = `بالنسبة للمخالفة ${violationLabels[index]} / ${codeText}`;
+                violationsCodes.appendChild(p);
+            }
+        });
+        
+        // ملء باقي المخالفات الفارغة
+        for (let i = violations.length; i < 9; i++) {
+            const p = document.createElement('p');
+            p.textContent = `بالنسبة للمخالفة ${violationLabels[i]} / `;
+            violationsCodes.appendChild(p);
+        }
+        
+        // خامساً: التصوير الفوتوغرافي
+        document.getElementById('photographyYes').textContent = formData.photography === 'yes' ? '✓' : '';
+        document.getElementById('photographyNo').textContent = formData.photography === 'no' ? '✓' : '';
+        
+        // سادساً: سجل السلامة
+        document.getElementById('safetyRecord').textContent = formData.safetyRecord || '';
+        
+        // سابعاً: مرافقة رجل الضبط
+        document.getElementById('policeYes').textContent = formData.policeApproval === 'yes' ? '✓' : '';
+        document.getElementById('policeNo').textContent = formData.policeApproval === 'no' ? '✓' : '';
+        document.getElementById('companionName').textContent = formData.companionName || '';
+        document.getElementById('companionId').textContent = formData.companionId || '';
+        
+        // ثامناً: إعاقة التفتيش
+        document.getElementById('obstructionYes').textContent = formData.obstruction === 'yes' ? '✓' : '';
+        document.getElementById('obstructionNo').textContent = formData.obstruction === 'no' ? '✓' : '';
+        document.getElementById('obstructionCooperative').textContent = formData.obstruction === 'cooperative' ? '✓' : '';
+        
+        // تاسعاً: أقوال وملاحظات
+        document.getElementById('managerStatement').textContent = formData.managerStatement || '';
+        document.getElementById('companionName2').textContent = formData.companionName || '';
+        
+        if (formData.managerSignature) {
+            document.getElementById('managerSignatureImg').src = formData.managerSignature;
+        }
+        
+        // عاشراً: عدد مرات الزيارة
+        const visitNumber = formData.visitNumber || '';
+        document.getElementById('visitFirst').textContent = visitNumber === 'first' ? '✓' : '';
+        document.getElementById('visitSecond').textContent = visitNumber === 'second' ? '✓' : '';
+        document.getElementById('visitThird').textContent = visitNumber === 'third' ? '✓' : '';
+        document.getElementById('visitMore').textContent = visitNumber === 'more' ? '✓' : '';
+        
+        document.getElementById('cooperationYes').textContent = formData.cooperation === 'yes' ? '✓' : '';
+        document.getElementById('cooperationNo').textContent = formData.cooperation === 'no' ? '✓' : '';
+    </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطاب الإشعار</title>
+    <style>
+        @media print {
+            body { margin: 0; padding: 20px; }
+            .no-print { display: none; }
+        }
+        body {
+            font-family: 'Arial', 'Tahoma', sans-serif;
+            direction: rtl;
+            padding: 20px;
+            line-height: 2;
+        }
+        .document {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            padding: 20mm;
+        }
+        .header-table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+        .header-table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        .content {
+            text-align: right;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+        .btn-print {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn-print no-print" onclick="window.print()">🖨️ طباعة</button>
+    
+    <div class="document">
+        <table class="header-table">
+            <tr>
+                <td>اسم المنشأة</td>
+                <td id="establishmentName"></td>
+                <td>رقم الجوال</td>
+                <td id="mobileNumber"></td>
+            </tr>
+            <tr>
+                <td>المالك</td>
+                <td id="ownerName"></td>
+                <td>الحي</td>
+                <td id="neighborhood"></td>
+            </tr>
+            <tr>
+                <td>نوع النشاط</td>
+                <td id="activityType"></td>
+                <td>المساحة</td>
+                <td id="area"> م² تقريبا</td>
+            </tr>
+        </table>
+        
+        <div class="content">
+            <p>سعادة/ مدير إدارة السلامة بمدينة الدمام</p>
+            <p>السلام عليكم ورحمة الله وبركاته،،،</p>
+            
+            <p>
+                <strong>الإشـــــارة:</strong> إلى تعميمكم رقم 32/20/6/5/53 دف بتاريخ 09/01/1431هـ.
+            </p>
+            
+            <p>
+                <strong>الموضوع:</strong> بشأن تفعيل العمل الميداني بتنفيذ القرارات اللائحة لمحاسبة المخالفين 
+                لشروط ومتطلبات لوائح السلامة والوقاية من الحريق وإحالة المخالفين للجان النظر في مخالفين 
+                نظام ولوائح تعليمات الدفاع المدني.
+            </p>
+            
+            <p>
+                <strong>الإفـــادة:</strong> تجدون بطيه محضر ضبط مخالفة على المنشأة المذكورة بيانتها أعلاه.
+            </p>
+            
+            <h3 style="margin-top: 30px;">تفاصيل المخالفات:</h3>
+            <div id="violationsDetails">
+                <!-- سيتم ملؤها ديناميكياً -->
+            </div>
+            
+            <h3 style="margin-top: 30px;">المهلة المحددة:</h3>
+            <div id="deadlinesList">
+                <!-- سيتم ملؤها ديناميكياً -->
+            </div>
+            
+            <p style="margin-top: 50px;">
+                <strong>المـطـوب:</strong> نأمل اطلاع سعادتكم والأمر بما ترونه حيال ذلك وإكمال اللازم.
+            </p>
+            
+            <p style="margin-top: 30px;">وتقبلوا احترامي وتقديري ،،،</p>
+        </div>
+    </div>
+    
+    <script>
+        // تحميل البيانات
+        const formData = JSON.parse(sessionStorage.getItem('formData') || '{}');
+        
+        // ملء البيانات
+        document.getElementById('establishmentName').textContent = formData.establishmentName || '';
+        document.getElementById('mobileNumber').textContent = formData.mobileNumber || '';
+        document.getElementById('ownerName').textContent = formData.ownerName || '';
+        document.getElementById('neighborhood').textContent = formData.neighborhood || '';
+        document.getElementById('activityType').textContent = formData.activityType || '';
+        document.getElementById('area').textContent = (formData.area || '') + ' م² تقريبا';
+        
+        // ملء تفاصيل المخالفات
+        const violations = formData.violations || [];
+        const violationsDetails = document.getElementById('violationsDetails');
+        const deadlinesList = document.getElementById('deadlinesList');
+        
+        violations.forEach((violation, index) => {
+            const violationP = document.createElement('p');
+            violationP.textContent = `${index + 1}- ${violation.description || ''}`;
+            violationsDetails.appendChild(violationP);
+            
+            const deadlineP = document.createElement('p');
+            deadlineP.textContent = `المخالفة ${index + 1}: ${getDeadlineText(violation.deadline)}`;
+            deadlinesList.appendChild(deadlineP);
+        });
+        
+        function getDeadlineText(deadline) {
+            const map = {
+                '24h': '24 ساعة',
+                '48h': '48 ساعة',
+                'week': 'أسبوع',
+                'month': 'شهر'
+            };
+            return map[deadline] || '';
+        }
+    </script>
+</body>
+</html>

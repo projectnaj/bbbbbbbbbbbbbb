@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محضر ضبط مخالفات</title>
+    <style>
+        @media print {
+            body { margin: 0; padding: 20px; }
+            .no-print { display: none; }
+        }
+        body {
+            font-family: 'Arial', 'Tahoma', sans-serif;
+            direction: rtl;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .document {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            padding: 20mm;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .content {
+            text-align: right;
+            font-size: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table th, table td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: right;
+        }
+        table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .signature-section {
+            margin-top: 50px;
+            text-align: right;
+        }
+        .signature-box {
+            display: inline-block;
+            width: 200px;
+            border-top: 1px solid #000;
+            margin-top: 50px;
+            text-align: center;
+            padding-top: 5px;
+        }
+        .btn-print {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn-print no-print" onclick="window.print()">🖨️ طباعة</button>
+    
+    <div class="document">
+        <div class="header">
+            <h1>محضر ضبط مخالفات نظام ولوائح وتعليمات الدفاع المدني</h1>
+        </div>
+        
+        <div class="content">
+            <p>
+                عملاً بنظام الدفاع المدني الصادر بالمرسوم الملكي رقم (م/10) وتاريخ 10/5/1406هـ 
+                ولائحة النظر في مخالفات نظام ولوائح وتعليمات الدفاع المدني الصادرة بقرار رقم 12/1/و/5/دف وتاريخ 18/4/1428هـ.
+            </p>
+            
+            <p>
+                فقد قمت أنا (<span id="inspectorName"></span>) الرتبة (<span id="inspectorRank"></span>) 
+                في تمام الساعة (<span id="visitHour"></span>) من صباح (<span id="visitPeriod"></span>) 
+                مساء (<span id="visitPeriod2"></span>) يوم (<span id="visitDay"></span>) 
+                بتاريخ <span id="visitDate"></span> هـ بإجراء التفتيش على:
+            </p>
+            
+            <p>
+                اسم المنشأة (<span id="establishmentName"></span>) 
+                سجل تجاري رقم (<span id="commercialRegister"></span>) 
+                تاريخ: <span id="commercialRegisterDate"></span> هـ 
+                رخصة بلدية رقم (-) تاريخ: --/--/-144 
+                رقم المنشأة في مكتب العمل (-) 
+                لصاحبها (<span id="ownerName"></span>) 
+                هوية رقم (<span id="ownerId"></span>) 
+                والواقعة بحي (<span id="neighborhood"></span>) 
+                شارع (<span id="street"></span>) 
+                هاتف المنشأة أو المسؤول (<span id="mobileNumber"></span>) 
+                وبحضور (<span id="attendance"></span>) 
+                جوال رقم (<span id="attendanceMobile"></span>) 
+                وذلك للتأكد من مدى تقيد المنشأة بنظام ولوائح وتعليمات الدفاع المدني. 
+                وقد أتضح من خلال التفتيش ما يلي: -
+            </p>
+            
+            <h3 style="margin-top: 30px;">أولاً: المخالفات الموجودة:</h3>
+            <table id="violationsTable">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">م</th>
+                        <th style="width: 50%;">وصف المخالفة ونوعها</th>
+                        <th style="width: 25%;">جسامتها<br>(عالية الخطورة-متوسطة الخطورة-منخفضة الخطورة)</th>
+                        <th style="width: 20%;">المهلة الزمنية للمعالجة</th>
+                    </tr>
+                </thead>
+                <tbody id="violationsBody">
+                    <!-- سيتم ملؤها ديناميكياً -->
+                </tbody>
+            </table>
+            
+            <h3 style="margin-top: 30px;">ثانياً: هل هناك مخالفات ذات خطورة حالة</h3>
+            <p>
+                نعم (<span id="criticalViolationsYes"></span>) لا (<span id="criticalViolationsNo"></span>) 
+                وهي/ - <span id="criticalViolationsDetails"></span>
+            </p>
+            <p>
+                الاجراء المتخذ حيالها/ 
+                تمت المعالجة في حينه (<span id="actionTaken1"></span>) 
+                تم إيقاف العمل (<span id="actionTaken2"></span>) 
+                امتنع المسؤول عن إيقاف العمل (<span id="actionTaken3"></span>) 
+                وتم اغلاق المنشأة أو القسم منها (<span id="actionTaken4"></span>)
+            </p>
+            <p>أخرى: <span id="otherActions"></span></p>
+            <p style="text-align: center; margin-top: 20px;">اشعار مخالفة</p>
+            
+            <h3 style="margin-top: 30px;">ثالثاً: الاضرار التي قد تنتج عن تلك المخالفات:</h3>
+            <p>- المحافظة على الأرواح والممتلكات.</p>
+            
+            <div class="signature-section">
+                <div style="margin-top: 50px;">
+                    <p>القائم بالتفتيش</p>
+                    <p>الاسم: <span id="inspectorNameFooter"></span></p>
+                    <p>الرتبة: <span id="inspectorRankFooter"></span></p>
+                    <div class="signature-box">
+                        <p>التوقيع</p>
+                        <img id="inspectorSignatureImg" src="" alt="توقيع المفتش" style="max-width: 150px; max-height: 60px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // تحميل البيانات من sessionStorage
+        const formData = JSON.parse(sessionStorage.getItem('formData') || '{}');
+        
+        // ملء البيانات
+        document.getElementById('inspectorName').textContent = formData.inspectorName || '';
+        document.getElementById('inspectorRank').textContent = formData.inspectorRank || '';
+        document.getElementById('visitHour').textContent = formData.visitHour || '';
+        document.getElementById('visitDay').textContent = formData.visitDay || '';
+        document.getElementById('visitDate').textContent = formData.visitDate || '';
+        document.getElementById('establishmentName').textContent = formData.establishmentName || '';
+        document.getElementById('commercialRegister').textContent = formData.commercialRegister || '';
+        document.getElementById('commercialRegisterDate').textContent = formData.commercialRegisterDate || '';
+        document.getElementById('ownerName').textContent = formData.ownerName || '';
+        document.getElementById('ownerId').textContent = formData.ownerId || '';
+        document.getElementById('neighborhood').textContent = formData.neighborhood || '';
+        document.getElementById('street').textContent = formData.street || '';
+        document.getElementById('mobileNumber').textContent = formData.mobileNumber || '';
+        document.getElementById('attendance').textContent = formData.attendance || '';
+        document.getElementById('inspectorNameFooter').textContent = formData.inspectorName || '';
+        document.getElementById('inspectorRankFooter').textContent = formData.inspectorRank || '';
+        
+        if (formData.inspectorSignature) {
+            document.getElementById('inspectorSignatureImg').src = formData.inspectorSignature;
+        }
+        
+        // تحديد صباح/مساء
+        if (formData.visitHour) {
+            const hour = parseInt(formData.visitHour.split(':')[0]);
+            document.getElementById('visitPeriod').textContent = hour < 12 ? '✓' : '';
+            document.getElementById('visitPeriod2').textContent = hour >= 12 ? '✓' : '';
+        }
+        
+        // ملء جدول المخالفات (بدون رموز - فقط الوصف)
+        const violations = formData.violations || [];
+        const violationsBody = document.getElementById('violationsBody');
+        violations.forEach((violation, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${violation.description || ''}</td>
+                <td>${getSeverityText(violation.severity)}</td>
+                <td>${getDeadlineText(violation.deadline)}</td>
+            `;
+            violationsBody.appendChild(row);
+        });
+        
+        // ملء باقي الصفوف الفارغة
+        for (let i = violations.length; i < 10; i++) {
+            const row = document.createElement('tr');
+            row.innerHTML = '<td>' + (i + 1) + '</td><td></td><td></td><td></td>';
+            violationsBody.appendChild(row);
+        }
+        
+        // هل هناك مخالفات ذات خطورة حالة
+        const hasCritical = violations.some(v => v.severity === 'high');
+        document.getElementById('criticalViolationsYes').textContent = hasCritical ? '✓' : '';
+        document.getElementById('criticalViolationsNo').textContent = !hasCritical ? '✓' : '';
+        
+        function getSeverityText(severity) {
+            const map = {
+                'low': 'منخفضة الخطورة',
+                'medium': 'متوسطة الخطورة',
+                'high': 'عالية الخطورة'
+            };
+            return map[severity] || '';
+        }
+        
+        function getDeadlineText(deadline) {
+            const map = {
+                '24h': '24 ساعة',
+                '48h': '48 ساعة',
+                'week': 'أسبوع',
+                'month': 'شهر'
+            };
+            return map[deadline] || '';
+        }
+    </script>
+</body>
+</html>

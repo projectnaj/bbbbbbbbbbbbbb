@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>المخرجات - المستندات</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-shield-check"></i> نظام إدارة مخالفات السلامة
+            </a>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-logout" onclick="window.location.href='form.html'">
+                    <i class="bi bi-arrow-right"></i> العودة للنموذج
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container main-container">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-4">
+                    <i class="bi bi-file-earmark-pdf"></i> المستندات المُنشأة
+                </h1>
+                <p class="text-center text-muted mb-5">
+                    تم إنشاء المستندات التالية بنجاح. يمكنك معاينتها أو تحميلها
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <!-- محضر الضبط -->
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 mb-3 mb-md-4">
+                <div class="dashboard-card">
+                    <div class="text-center mb-3">
+                        <i class="bi bi-file-earmark-text" style="font-size: 3rem; color: #667eea;"></i>
+                    </div>
+                    <h4 class="text-center mb-3">محضر الضبط</h4>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="viewDocument('arrest')">
+                            <i class="bi bi-eye"></i> معاينة
+                        </button>
+                        <button class="btn btn-success" onclick="downloadDocument('arrest')">
+                            <i class="bi bi-download"></i> تحميل PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- لائحة الادعاء -->
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 mb-3 mb-md-4">
+                <div class="dashboard-card">
+                    <div class="text-center mb-3">
+                        <i class="bi bi-file-earmark-list" style="font-size: 3rem; color: #28a745;"></i>
+                    </div>
+                    <h4 class="text-center mb-3">لائحة الادعاء</h4>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="viewDocument('claim')">
+                            <i class="bi bi-eye"></i> معاينة
+                        </button>
+                        <button class="btn btn-success" onclick="downloadDocument('claim')">
+                            <i class="bi bi-download"></i> تحميل PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ورقة المستند النظامي -->
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 mb-3 mb-md-4">
+                <div class="dashboard-card">
+                    <div class="text-center mb-3">
+                        <i class="bi bi-file-earmark-check" style="font-size: 3rem; color: #ffc107;"></i>
+                    </div>
+                    <h4 class="text-center mb-3">ورقة المستند النظامي</h4>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="viewDocument('regulatory')">
+                            <i class="bi bi-eye"></i> معاينة
+                        </button>
+                        <button class="btn btn-success" onclick="downloadDocument('regulatory')">
+                            <i class="bi bi-download"></i> تحميل PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خطاب الإشعار -->
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 mb-3 mb-md-4">
+                <div class="dashboard-card">
+                    <div class="text-center mb-3">
+                        <i class="bi bi-bell" style="font-size: 3rem; color: #dc3545;"></i>
+                    </div>
+                    <h4 class="text-center mb-3">خطاب الإشعار</h4>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="viewDocument('notice')">
+                            <i class="bi bi-eye"></i> معاينة
+                        </button>
+                        <button class="btn btn-success" onclick="downloadDocument('notice')">
+                            <i class="bi bi-download"></i> تحميل PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خطاب الإحالة -->
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 mb-3 mb-md-4">
+                <div class="dashboard-card">
+                    <div class="text-center mb-3">
+                        <i class="bi bi-send" style="font-size: 3rem; color: #17a2b8;"></i>
+                    </div>
+                    <h4 class="text-center mb-3">خطاب الإحالة</h4>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="viewDocument('referral')">
+                            <i class="bi bi-eye"></i> معاينة
+                        </button>
+                        <button class="btn btn-success" onclick="downloadDocument('referral')">
+                            <i class="bi bi-download"></i> تحميل PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحات الصور -->
+            <div class="col-12 col-sm-6 col-md-6 col-lg-4 mb-3 mb-md-4">
+                <div class="dashboard-card">
+                    <div class="text-center mb-3">
+                        <i class="bi bi-images" style="font-size: 3rem; color: #6f42c1;"></i>
+                    </div>
+                    <h4 class="text-center mb-3">صفحات الصور</h4>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" onclick="viewDocument('images')">
+                            <i class="bi bi-eye"></i> معاينة
+                        </button>
+                        <button class="btn btn-success" onclick="downloadDocument('images')">
+                            <i class="bi bi-download"></i> تحميل PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- تحميل جميع المستندات -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="dashboard-card text-center">
+                    <h4 class="mb-3">تحميل جميع المستندات</h4>
+                    <button class="btn btn-primary btn-lg" onclick="downloadAllDocuments()">
+                        <i class="bi bi-download"></i> تحميل جميع المستندات كملف ZIP
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/session-manager.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/document-generator.js"></script>
+    <script>
+        // معاينة المستند
+        function viewDocument(type) {
+            try {
+                switch(type) {
+                    case 'arrest':
+                        documentGenerator.generateArrestReport();
+                        break;
+                    case 'claim':
+                        documentGenerator.generateClaimList();
+                        break;
+                    case 'regulatory':
+                        documentGenerator.generateRegulatoryDocument();
+                        break;
+                    case 'notice':
+                        documentGenerator.generateNoticeLetter();
+                        break;
+                    case 'referral':
+                        documentGenerator.generateReferralLetter();
+                        break;
+                    case 'images':
+                        documentGenerator.generateImagePages();
+                        break;
+                    default:
+                        alert('نوع المستند غير معروف');
+                }
+            } catch (error) {
+                alert('حدث خطأ: ' + error.message);
+            }
+        }
+
+        // تحميل المستند
+        function downloadDocument(type) {
+            viewDocument(type);
+            // بعد فتح المستند، يمكن للمستخدم استخدام Ctrl+P للطباعة
+        }
+
+        // تحميل جميع المستندات
+        function downloadAllDocuments() {
+            if (confirm('سيتم فتح جميع المستندات في نوافذ منفصلة. هل تريد المتابعة؟')) {
+                documentGenerator.generateAllDocuments();
+            }
+        }
+    </script>
+</body>
+</html>

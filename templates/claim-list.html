@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لائحة ادعاء</title>
+    <style>
+        @media print {
+            body { margin: 0; padding: 20px; }
+            .no-print { display: none; }
+        }
+        body {
+            font-family: 'Arial', 'Tahoma', sans-serif;
+            direction: rtl;
+            padding: 20px;
+            line-height: 2;
+        }
+        .document {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            padding: 20mm;
+        }
+        .header {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+        .content {
+            text-align: right;
+            font-size: 14px;
+        }
+        .btn-print {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .violations-list {
+            margin: 20px 0;
+            padding-right: 20px;
+        }
+        .violation-item {
+            margin: 10px 0;
+            padding: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn-print no-print" onclick="window.print()">🖨️ طباعة</button>
+    
+    <div class="document">
+        <div class="header">
+            <h2 style="text-align: center; margin-bottom: 30px;">(لائحة ادعاء)</h2>
+            <p>من / ممثل الادعاء بإدارة الدفاع المدني بمدينة الدمام</p>
+            <p>مقدم / أحمد يحيى حجازي</p>
+            <p>
+                ضد/ <span id="establishmentName"></span>، 
+                المدير / <span id="ownerName"></span>، 
+                بطاقة رقم (<span id="ownerId"></span>) 
+                سجل تجاري رقم (<span id="commercialRegister"></span>) 
+                رقم المنشأة بمكتب العمل (ــــ) 
+                والواقعة في (<span id="neighborhood"></span>)، 
+                هاتف رقم (<span id="mobileNumber"></span>).
+            </p>
+            <p style="margin-top: 20px;">المكرم/ رئيس وأعضاء لجنة النظر في مخالفات نظام ولوائح الدفاع المدني بمدينة الدمام</p>
+            <p>السلام عليكم ورحمة الله وبركاته</p>
+        </div>
+        
+        <div class="content">
+            <h3>الوقائع:</h3>
+            <p>
+                انطلاقاً من مسؤولية إدارة الدفاع المدني بمدينة الدمام في متابعة المنشآت الخاضعة لإشرافها 
+                من حيث متطلبات واشتراطات السلامة الوقائية والتراخيص التي أصدرتها، فقد قام مفتش السلامة 
+                بإدارة الدفاع المدني بمدينة الدمام (<span id="inspectorName"></span>) بزيارة لموقع المنشأة 
+                الموضح بياناتها أعلاه في تمام الساعة (<span id="visitHour"></span>) من يوم 
+                (<span id="visitDay"></span>) الموافق (<span id="visitDate"></span> هـ) 
+                وقد وجد المخالفة التالية:
+            </p>
+            
+            <div class="violations-list" id="violationsList">
+                <!-- سيتم ملؤها ديناميكياً -->
+            </div>
+            
+            <p style="margin-top: 30px;">
+                وبناءً على ذلك أعد المفتش محضر ضبط في تلك المخالفة (مرفقاً بهذه اللائحة).
+            </p>
+            <p>
+                كما تم إشعار هذه المنشأة بما تم ضبطه لديها من مخالفات بموجب صورة إشعار المخالف بالمخالفة 
+                للمرة (<span id="noticeTime"></span>) رقم (<span id="noticeNumber"></span>) 
+                وتاريخ (<span id="noticeDate"></span> هـ)
+                (المرفق أصله مع هذه اللائحة)
+            </p>
+            
+            <h3 style="margin-top: 30px;">الأسباب والحيثيات:</h3>
+            <p>
+                بما أن المخالفة التي تسببت هذه المنشأة في إحداثها تشكل خطورة على الممتلكات والأرواح 
+                التي يختص الدفاع المدني بحمايتها طبقاً لما ورد في المادة الأول من نظام الدفاع المدني، 
+                إضافة إلى مخالفتها للنصوص النظامية التي تم ذكرها مفصلةً آنفاً أمام كل مخالفة؛ مما يستوجب 
+                معه سرعة معالجة تلك المخالفة واتخاذ كافة الإجراءات اللازمة والرادعة لمنع تكرارها مستقبلاً
+            </p>
+            
+            <h3 style="margin-top: 30px;">المطلوب:</h3>
+            <p>
+                لكل ما ذكر أحيل كامل ملف مخالفات المنشأة الموضحة بياناتها أعلاه وما يحتوي عليه الملف 
+                من مستندات وأوراق إلى اللجنة طرفكم للنظر في تلك المخالفات وإيقاع العقوبة المنصوص عليها 
+                في الفقرة (أ) من المادة الثلاثون من نظام الدفاع المدني.
+            </p>
+            
+            <p style="text-align: left; margin-top: 50px;">والســـلام عليـــــــكم,,,</p>
+        </div>
+    </div>
+    
+    <script>
+        // تحميل بيانات الرموز من sessionStorage
+        const violationsData = {
+            getChapterName: function(chapter) {
+                const chapters = {
+                    1: 'الباب الأول',
+                    2: 'الباب الثاني',
+                    3: 'الباب الثالث',
+                    4: 'الباب الرابع'
+                };
+                return chapters[chapter] || '';
+            }
+        };
+        // تحميل البيانات
+        const formData = JSON.parse(sessionStorage.getItem('formData') || '{}');
+        
+        // ملء البيانات
+        document.getElementById('inspectorName').textContent = formData.inspectorName || '';
+        document.getElementById('visitHour').textContent = formData.visitHour || '';
+        document.getElementById('visitDay').textContent = formData.visitDay || '';
+        document.getElementById('visitDate').textContent = formData.visitDate || '';
+        document.getElementById('establishmentName').textContent = formData.establishmentName || '';
+        document.getElementById('ownerName').textContent = formData.ownerName || '';
+        document.getElementById('ownerId').textContent = formData.ownerId || '';
+        document.getElementById('commercialRegister').textContent = formData.commercialRegister || '';
+        document.getElementById('neighborhood').textContent = formData.neighborhood || '';
+        document.getElementById('mobileNumber').textContent = formData.mobileNumber || '';
+        document.getElementById('noticeTime').textContent = formData.noticeTime || '';
+        document.getElementById('noticeDate').textContent = formData.noticeDate || '';
+        
+        // ملء المخالفات (الرقم + الوصف + الرمز)
+        const violations = formData.violations || [];
+        const violationsList = document.getElementById('violationsList');
+        
+        violations.forEach((violation, index) => {
+            const violationItem = document.createElement('div');
+            violationItem.className = 'violation-item';
+            
+            // الحصول على الرمز الكامل
+            let fullCode = '';
+            if (violation.chapter && violation.code) {
+                const chapterName = violationsData.getChapterName(parseInt(violation.chapter));
+                fullCode = ` ورمزه (${violation.code} من ${chapterName})`;
+            }
+            
+            violationItem.textContent = `${index + 1}- ${violation.description || ''}${fullCode}`;
+            violationsList.appendChild(violationItem);
+        });
+        
+        // ملء باقي المخالفات الفارغة
+        for (let i = violations.length; i < 10; i++) {
+            const violationItem = document.createElement('div');
+            violationItem.className = 'violation-item';
+            violationItem.textContent = `${i + 1}- `;
+            violationsList.appendChild(violationItem);
+        }
+    </script>
+</body>
+</html>
